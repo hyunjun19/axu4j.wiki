@@ -8,7 +8,7 @@
    copy to /WEB-INF/classes/ folder
 2. add dependency
    pom.xml
-```
+```xml
 <dependency>
 	<groupId>com.axisj</groupId>
 	<artifactId>axu4j</artifactId>
