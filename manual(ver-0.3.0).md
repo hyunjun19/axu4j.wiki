@@ -12,7 +12,7 @@
 <dependency>
 	<groupId>com.axisj</groupId>
 	<artifactId>axu4j</artifactId>
-	<version>0.2.0-RELEASE</version>
+	<version>0.3.0-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -152,3 +152,90 @@ fields tag 내부에서 컬럼처럼 사용되는 tag입니다.
 
 ***
 
+## Freemarker에서 사용하는 방법
+
+reference http://freemarker.org/docs/pgui_misc_servlet.html#autoid_56
+
+***
+
+### 설정방법
+
+1. web.xml Freemarker 설정 추가
+```xml
+<!DOCTYPE web-app PUBLIC
+        "-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN"
+        "http://java.sun.com/dtd/web-app_2_3.dtd" >
+
+<web-app>
+    <display-name>AXU4J Sample Web Application</display-name>
+    <servlet>
+        <servlet-name>freemarker</servlet-name>
+        <servlet-class>freemarker.ext.servlet.FreemarkerServlet</servlet-class>
+
+        <!-- FreemarkerServlet settings: -->
+        <init-param>
+            <param-name>TemplatePath</param-name>
+            <param-value>/</param-value>
+        </init-param>
+        <init-param>
+            <param-name>NoCache</param-name>
+            <param-value>true</param-value>
+        </init-param>
+        <init-param>
+            <param-name>ContentType</param-name>
+            <param-value>text/html; charset=UTF-8</param-value>
+            <!-- Forces UTF-8 output encoding! -->
+        </init-param>
+
+        <!-- FreeMarker settings: -->
+        <init-param>
+            <param-name>incompatible_improvements</param-name>
+            <param-value>2.3.21</param-value>
+        </init-param>
+        <init-param>
+            <param-name>template_exception_handler</param-name>
+            <!-- Some may prefer "html_debug" for development. -->
+            <param-value>rethrow</param-value>
+        </init-param>
+        <init-param>
+            <param-name>template_update_delay</param-name>
+            <param-value>0</param-value>
+            <!-- 0 is for development only! Use higher value otherwise. -->
+        </init-param>
+        <init-param>
+            <param-name>default_encoding</param-name>
+            <param-value>UTF-8</param-value>
+            <!-- The encoding of the template files. -->
+        </init-param>
+        <init-param>
+            <param-name>number_format</param-name>
+            <param-value>0.##########</param-value>
+        </init-param>
+
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>freemarker</servlet-name>
+        <url-pattern>*.ftl</url-pattern>
+    </servlet-mapping>
+
+</web-app>
+```
+2. /WEB-INF/ 폴더에 [axu4j.tld](https://github.com/axisj-com/axu4j/raw/master/axu4j-tag/src/main/resources/META-INF/axu4j.tld) 파일 복사
+3. *.ftl 파일 생성
+```xml
+<#assign ax=JspTaglibs["/WEB-INF/axu4j.tld"]>
+<@ax.layout name="base">
+    <@ax.div name="title">[Feemarker Sample]</@ax.div>
+    <@ax.div name="header">
+        <h1>Feemarker Sample</h1>
+        <p class="desc">
+            이 페이지는 Freemarker에서 AXU4J를 사용하는 예제입니다.
+        </p>
+    </@ax.div>
+    <@ax.div name="contents">
+        ...
+    </@ax.div>
+</@ax.layout>
+```
