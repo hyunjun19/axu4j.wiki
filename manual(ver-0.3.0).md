@@ -19,7 +19,9 @@
 ```jsp
 <%@ taglib prefix="ax" uri="http://axis.com/axu4j"%>
 ```
-
+4. axu4j.xml
+[axu4j.xml](https://raw.githubusercontent.com/axisj-com/axu4j/master/axu4j-tag/src/main/resources/axu4j.xml) 파일을 `/WEB-INF/classes`로 복사합니다.
+메이븐을 사용하시는 경우는 `resources` 폴더에 복사하면 됩니다.
 
 ## Custom Tag API
 
