@@ -15,7 +15,10 @@
 	<version>0.3.0-SNAPSHOT</version>
 </dependency>
 ```
-
+3. JSP 선언
+```jsp
+<%@ taglib prefix="ax" uri="http://axis.com/axu4j"%>
+```
 
 
 ## Custom Tag API
