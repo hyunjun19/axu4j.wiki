@@ -1,8 +1,6 @@
 # AXU4J 사용방법
 
-
-
-## install
+## setup
 
 1. download /dist/axu4j.xml (AXU4J config file)
    copy to /WEB-INF/classes/ folder
@@ -24,6 +22,22 @@
 메이븐을 사용하시는 경우는 `resources` 폴더에 복사하면 됩니다.
 
 ## Custom Tag API
+
+***
+### `set`
+layout 페이지, axu4j.xml, jsp에서 사용할 수 있는 내장객체 변수입니다.
+
+#### attributes
+- name : 변수 명
+- value: 변수 값
+- scope: 변수의 범위. request, session, cookie 세가지 범위를 지원하며 scope를 생략하는 경우 변수의 범위는 request가 됩니다.
+
+#### example
+```jsp
+<ax:set name="foo" value="req-val" scope="request" /> => {{request.foo}}
+<ax:set name="foo" value="ses-val" scope="session" /> => {{session.foo}}
+<ax:set name="foo" value="coo-val" scope="cookie"  /> => {{cookie.foo}}
+```
 
 ***
 
@@ -153,6 +167,66 @@ fields tag 내부에서 컬럼처럼 사용되는 tag입니다.
 		</ax:field>
 	</ax:fields>
 </ax:form>
+```
+
+***
+
+### `custom`
+사용자가 정의한 템플릿을 사용할 수 있습니다.
+
+#### attributes
+- customid: axu4j.xml > axu4j > customs > custom.id 값
+
+#### example
+axu4j.xml 설정
+```xml
+<axu4j>
+    ...
+    <customs>
+        <custom id="select">
+<![CDATA[
+<select name="{{name}}">
+{{#emptyName}}
+	<option value="">{{emptyName}}</option>
+{{/emptyName}}
+{{#options}}
+	<option value="{{value}}">{{name}}</option>
+{{/options}}
+</select>
+]]>
+        </custom>
+    </customs>
+</axu4j>
+```
+
+JSP 사용
+```jsp
+<%@ page import="java.util.*"
+%><%@ page contentType="text/html; charset=UTF-8"
+%><%@ taglib prefix="c"  uri="http://java.sun.com/jsp/jstl/core"
+%><%@ taglib prefix="ax" uri="http://axis.com/axu4j"
+%><%
+	List options = new ArrayList();
+	HashMap<String, String> one = new HashMap<String, String>();
+	one.put("name", "A");
+	one.put("value", "one");
+	HashMap<String, String> two = new HashMap<String, String>();
+	two.put("name", "B");
+	two.put("value", "two");
+	HashMap<String, String> three = new HashMap<String, String>();
+	three.put("name", "C");
+	three.put("value", "three");
+
+	options.add(one);
+	options.add(two);
+	options.add(three);
+
+	request.setAttribute("options",     options);
+	request.setAttribute("projectName", "axu4j");
+%><ax:layout name="base.jsp">
+    ...
+    <ax:custom customid="select" name="test-select" options="${options}" />
+    ...
 ```
 
 ***
