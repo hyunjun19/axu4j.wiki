@@ -88,6 +88,7 @@ layout 페이지, axu4j.xml, jsp에서 사용할 수 있는 내장객체 변수�
 
 ### `row`
 [악수 그리드 시스템](https://www.axisj.com/ko/axu/docs#axu-3)을 사용하기 위한 row tag입니다.
+※ dynamic attributes 사용가능
 
 #### attributes
 - `id` tag의 id입니다. 기본값은 자동으로 생성됩니다.
@@ -108,6 +109,7 @@ layout 페이지, axu4j.xml, jsp에서 사용할 수 있는 내장객체 변수�
 ### `col`
 [악수 그리드 시스템](https://www.axisj.com/ko/axu/docs#axu-3)을 사용하기 위한 col tag입니다.
 하나의 row tag 안에 col tag size의 합은 12가 되어야 합니다.
+※ dynamic attributes 사용가능
 
 #### attributes
 - `id` tag의 id입니다. 기본값은 자동으로 생성됩니다.
@@ -131,6 +133,7 @@ layout 페이지, axu4j.xml, jsp에서 사용할 수 있는 내장객체 변수�
 
 ### `form`
 HTML form과 동일하며 form외에 레이아웃과 스타일적 요소를 추가적으로 가지고 있습니다.
+※ dynamic attributes 사용가능
 
 #### attributes
 - `id` tag의 id입니다. 기본값은 자동으로 생성됩니다.
@@ -151,6 +154,7 @@ HTML form과 동일하며 form외에 레이아웃과 스타일적 요소를 추�
 
 ### `fields`
 form tag 내부에서 row의 역할을 하는 tag 입니다.
+※ dynamic attributes 사용가능
 
 #### attributes
 - `id`: tag의 id입니다. 기본값은 자동으로 생성됩니다.
@@ -173,6 +177,7 @@ form tag 내부에서 row의 역할을 하는 tag 입니다.
 
 ### `field`
 fields tag 내부에서 컬럼처럼 사용되는 tag입니다.
+※ dynamic attributes 사용가능
 
 #### attributes
 - `id` tag의 id입니다. 기본값은 자동으로 생성됩니다.
@@ -201,6 +206,7 @@ fields tag 내부에서 컬럼처럼 사용되는 tag입니다.
 
 ### `custom`
 사용자가 정의한 템플릿을 사용할 수 있습니다.
+※ dynamic attributes 사용가능
 
 #### attributes
 - customid: axu4j.xml > axu4j > customs > custom.id 값
