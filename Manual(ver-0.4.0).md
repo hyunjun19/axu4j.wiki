@@ -49,7 +49,7 @@ output HTML
 </div>
 ```
 
-## Custom Tag API
+## Tag API
 
 ***
 ### `set`
