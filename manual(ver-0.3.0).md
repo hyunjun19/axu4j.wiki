@@ -21,35 +21,7 @@
 [axu4j.xml](https://raw.githubusercontent.com/axisj-com/axu4j/master/axu4j-tag/src/main/resources/axu4j.xml) 파일을 `/WEB-INF/classes`로 복사합니다.
 메이븐을 사용하시는 경우는 `resources` 폴더에 복사하면 됩니다.
 
-#### [※ dynamic attributes 사용가능] 표시가 있는 태그는 아래와 같이 사용할 수 있습니다.
-axu4j.xml 설정
-```xml
-<row>
-    <wrap>
-<![CDATA[
-<div id="{{id}}" class="ax-layer {{css}}" style="{{style}}" data-dynaattr="{{dynaattr}}">
-	{{{doBody}}}
-</div>
-]]>
-    </wrap>
-</row>
-```
-
-JSP 사용법
-```jsp
-<ax:row dynaattr="foo">
-    row tag contents
-</ax:row>
-```
-
-output HTML
-```html
-<div id="row-1" class="ax-layer " style="" data-dynaattr="foo">
-	row tag contents
-</div>
-```
-
-## Custom Tag API
+## Tag API
 
 ***
 ### `set`
