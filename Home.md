@@ -9,3 +9,7 @@ AXU4J는 [AXU](https://github.com/axisj-com/axu)를 Java에서 보다 쉽게 사
 - [설정 axu4j.xml](https://github.com/axisj-com/axu4j/blob/master/axu4j-tag/src/main/resources/axu4j.xml)
 - [레이아웃 예제](https://github.com/axisj-com/axu4j/blob/master/axu4j-sample/src/main/webapp/WEB-INF/layouts/base.html)
 - [JSP 예제](https://github.com/axisj-com/axu4j/blob/master/axu4j-sample/src/main/webapp/index.jsp)
+
+# 샘플실행 방법
+- [eclipse](sample-run-eclipse)
+- [IntelliJ](sample-run-intellij)
