@@ -12,4 +12,3 @@ AXU4J는 [AXU](https://github.com/axisj-com/axu)를 Java에서 보다 쉽게 사
 
 # 샘플실행 방법
 - [eclipse](sample-run-eclipse)
-- [IntelliJ](sample-run-intellij)
