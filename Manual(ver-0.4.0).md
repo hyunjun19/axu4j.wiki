@@ -116,6 +116,7 @@ layout 페이지, axu4j.xml, jsp에서 사용할 수 있는 내장객체 변수�
 - `size` 가로 길이를 의미하며 1 ~ 12 까지 지정할 수 있습니다.
 - `css` tag에 추가될 class 입니다.
 - `style` tag에 추가될 style 입니다.
+- `wrap` div.ax-box-wrap 요소를 사용합니다. true|false
 
 #### example
 ```jsp
